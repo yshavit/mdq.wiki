@@ -1,8 +1,6 @@
-# mdq tutorial
-
 We'll start with some examples to get you oriented, and then we'll dive into the details:
 
-## tl;dr
+# tl;dr
 
 ```shell
 # Select sections containing "usage":
@@ -23,7 +21,7 @@ $ incomplete_tasks="$(cat example.md | mdq --json '- [ ]' | jq '.items | length'
 $ if [[ "$incomplete_tasks" -gt 0 ]]; then echo 'some tasks are incomplete!'; fi
 ```
 
-## Most of what you need
+# Most of what you need
 
 mdq treats Markdown as a stream of elements, which are then filtered down using selectors. Each selector selects one kind of Markdown element (sections, list items, etc), optionally filtered by a string matcher you provide.
 
@@ -36,7 +34,7 @@ To use mdq, you basically need to know three things:
 
 None of those are hard, so let's jump into it!  The following few items will probably get you 90% of what you need.
 
-### Individual selectors
+## Individual selectors
 
 There are just a handful of selector types you need to know about:
 
@@ -65,7 +63,7 @@ There are just a handful of selector types you need to know about:
   $ cat example.md | mdq '![foo](bar)' # ditto for images
   ```
 
-### Adding string matching
+## String matching
 
 In the above examples, we always looked for elements containing "foo" or "bar". You can match in other ways, too. Let's look at unordered lists as an example; but all the "foo"s and "bar"s above work the same way:
 
@@ -123,7 +121,7 @@ In the above examples, we always looked for elements containing "foo" or "bar". 
   $ cat example.md | mdq '# /reg(ex|ular expressions)/'
   ```
 
-### Chaining selectors
+## Chaining selectors
 
 The `|` character chains selectors together. Make sure to include this within a quoted string in your shell, so that the shell doesn't take it for itself!
 
@@ -139,6 +137,6 @@ This is why we needed to quote `"quoted | strings"` above. Without the quote, th
 
 The first of those would look for sections whose title contains just `quoted` (without also checking for `| strings`). The second is in invalid selector.
 
-### JSON:
+## JSON:
 
 The `--json` flag will cause mdq to output the selected items as JSON, instead of Markdown. The gory details are [below](#json), but if you just try it out, hopefully it's pretty intuitive.
