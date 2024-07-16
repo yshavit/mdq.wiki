@@ -139,4 +139,4 @@ The first of those would look for sections whose title contains just `quoted` (w
 
 ## JSON Output
 
-The `--json` flag will cause mdq to output the selected items as JSON, instead of Markdown. The gory details are [below](#json), but if you just try it out, hopefully it's pretty intuitive.
+The `--json` flag will cause mdq to output the selected items as JSON, instead of Markdown. The gory details are [in the user manual](./Full-User-Manual#json), but if you just try it out, hopefully it's pretty intuitive.
