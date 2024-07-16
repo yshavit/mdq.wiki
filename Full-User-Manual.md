@@ -11,13 +11,13 @@ The selector types are as follows (more details on each immediately below):
 
 | Syntax                      | Selects              | String matcher matches...                                                          |
 |-----------------------------|----------------------|------------------------------------------------------------------------------------|
-| `# matcher`                 | section              | the section's header title.                                                        |
+| `# matcher`                 | section              | section's header title.                                                        |
 | `- matcher`                 | unordered list items | text in the list item                                                              |
 | `- [?] matcher` (see below) | unordered task items | "                                                                                  |
 | `1. matcher`                | ordered list items   | "                                                                                  |
 | `- [?] matcher` (see below) | ordered task items   | "                                                                                  |
-| `[matcher](matcher)`        | links                | two matchers: the first matches the link text, and the second matches the URL      |
-| `![matcher](matcher)`       | images               | two matchers: the first matches the image alt text, and the second matches the URL |
+| `[matcher](matcher)`        | links                | two matchers:<br/>• first matches the link text,<br/>• second matches the URL      |
+| `![matcher](matcher)`       | images               | two matchers:<br/>• first matches the image alt text,<br/>• second matches the URL |
 
 String matchers can be:
 
