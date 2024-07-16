@@ -1,6 +1,4 @@
-## Full documentation
-
-### Selectors
+# Selectors
 
 mdq's main feature is the **selector string**, which is a series of **selector**s delimited by pipes (`|`). Each
 selector operates on a stream of elements, with the initial stream being a single-element stream that contains the
@@ -46,7 +44,7 @@ Piping these together yields: "any list item within a section whose title contai
 
 The selector string is always UTF-8.
 
-#### Section
+## Section
 
 ```
 # matcher
@@ -63,7 +61,7 @@ Examples:
 - `#`: matches any section
 - `# foo` matches any section whose title contains "foo"
 
-#### Lists and tasks
+## Lists and tasks
 
 ```
 - unordered list
@@ -90,7 +88,7 @@ Examples:
 - `1.`: matches any ordered list item
 - `- [?] todo`: matches any unordered task, regardless of whether it's completed or not, that contains the text "todo"
 
-#### Links and images
+## Links and images
 
 ```
 [matcher](matcher)
@@ -129,7 +127,7 @@ Examples:
 - `[hello]()`: matches all links whose display text contains "hello"
 - `![](^https://example.com/)`: matches all images whose URL starts with `https://example.com/`
 
-## String matchers
+# String matchers
 
 You can specify string matchers in several ways.
 
@@ -145,7 +143,7 @@ described below. Both match any substring.
 Regular expressions are case-sensitive by default, although the pattern syntax supports ignoring case. mdq doesn't
 provide any special handling of anchors, though the pattern syntax supports them, just as you'd expect.
 
-### Unquoted strings
+## Unquoted strings
 
 An unquoted string:
 
@@ -181,7 +179,7 @@ Example:
 
 [snowman]: https://unicodesnowmanforyou.com
 
-### Quoted strings
+## Quoted strings
 
 A quoted string:
 
@@ -212,7 +210,7 @@ Examples:
 - `"I love \u{2603} in the winter"`: `\u{2603}` is a snowman: ☃
 - `"I love \u2603 in the winter"`: syntax error, because the curly braces are always required for `\u` escapes
 
-### Regexes
+## Regexes
 
 Regexes are always delimited by `/` (see discussion #56).
 
@@ -231,7 +229,7 @@ Examples:
 
 [regex-grouping]: https://docs.rs/regex/1.10/regex/index.html#grouping-and-flags
 
-### Anchors
+## Anchors
 
 Quoted and unquoted strings support the following anchors:
 
@@ -253,9 +251,9 @@ Examples:
 - `^foobar$`: the string must be "foobar" exactly (since it's anchored to both the beginning and the end)
 - `^    "foo"`, `"bar"    $`, `^ foobar $`: equivalent to the previous, respectively
 
-## Output
+# Output
 
-### Markdown
+## Markdown
 
 By default, mdq will output all selected items as markdown. If there were multiple items selected, they will be
 separated by a thematic break:
@@ -266,7 +264,7 @@ separated by a thematic break:
 
 You can also specify JSON output, as mentioned [below](#json).
 
-#### Markdown for link and image references
+### Markdown for link and image references
 
 - By default, all links and images will be converted to reference form.
 
@@ -290,7 +288,7 @@ You can also specify JSON output, as mentioned [below](#json).
 If converting links and images to reference form, all numeric references will be reordered to start at 1 and count
 up sequentially from there. Any non-numeric references (for example, `[a]`) will be unaltered.
 
-### JSON
+## JSON
 
 If you specify `--json`, mdq will output its results as json. The schema is:
 
@@ -367,7 +365,7 @@ If you specify `--json`, mdq will output its results as json. The schema is:
 Each item is a single-element JSON object, whose key specifies what kind of item it is, and whose value depends on
 the key. The following subsections will describe each one.
 
-#### Document
+### Document
 
 This represents the full Markdown document; it's what you get if you run just `mdq --json` with no selectors.
 
@@ -379,7 +377,7 @@ This represents the full Markdown document; it's what you get if you run just `m
 }
 ```
 
-#### Section
+### Section
 
 ```json
 {
@@ -393,7 +391,7 @@ This represents the full Markdown document; it's what you get if you run just `m
 }
 ```
 
-#### Paragraph
+### Paragraph
 
 ```json
 {
@@ -401,7 +399,7 @@ This represents the full Markdown document; it's what you get if you run just `m
 }
 ```
 
-#### Code block
+### Code block
 
 ~~~markdown
 ```rust metadata string
@@ -423,7 +421,7 @@ text of the code block
 - `language` and `metadata` are omitted if absent
 - `metadata` is always absent if `language` is absent
 
-#### Link
+### Link
 
 ```json
 {
@@ -478,14 +476,14 @@ Link item values always have a `"display"`, but the rest of the entries depend o
 
    `[shortcut]` links work the same way, except that they have `"reference_style": "collapsed"`.
 
-#### Image
+### Image
 
 Images work just like links, except that:
 
 - the type specifier is `"image"`, not `"link`"
 - `"display"` becomes `"alt"`
 
-#### Block quote
+### Block quote
 
 ```markdown
 > Some
@@ -501,7 +499,7 @@ Images work just like links, except that:
 }
 ```
 
-#### List
+### List
 
 ```markdown
 1. one
@@ -542,7 +540,7 @@ example would look like:
 }
 ```
 
-#### List item
+### List item
 
 ```markdown
 3. [ ] text
@@ -564,7 +562,7 @@ example would look like:
 - `"index"` is always an integer; it is omitted for unordered list items
 - `"checked"` is always a boolean; it is omitted if the list item is not a task
 
-#### Table
+### Table
 
 ```markdown
 | header 1 | header 2 |
@@ -593,7 +591,7 @@ example would look like:
 }
 ```
 
-#### Thematic break
+### Thematic break
 
 ```markdown
    ----
