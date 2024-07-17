@@ -1,1 +1,63 @@
-Welcome to the mdq wiki!
+## Cheat sheat
+
+(check out the tutorial or full user guide for more detail)
+
+### Piping
+
+```text
+# within some header | - look for lists with links | []()
+                    ^^^                           ^^^
+```
+
+### Selectors
+```text
+# section title
+```
+
+```text
+[link text](url)
+![img alt](url)
+```
+
+```text
+- unordered list item
+1. ordered list item
+```
+
+```text
+- [ ] uncompleted task
+- [x] completed task
+- [?] any task
+```
+
+### String matching
+
+An empty string matcher matches all elements; you can also use `*` to make that explicit
+
+```text
+unquoted text when unambiguous (must start with a letter)
+matches any substring; prefix and trailing whitespace is trimmed
+```
+
+```text
+^☚can anchor to the start of a string...
+or to the end... ☛$
+^☚ or to both, for full string matching ☛$
+```
+
+```text
+"quoted text with \" escapes, including \u{2603} unicode"
+^"☚ also supports anchors ☛"$
+'matches any substring; prefix and trailing whitespace is NOT trimmed'
+```
+
+```text
+/reg(ex|ular expressions)/
+/^ *\(also match substring, unless anchored\)$/
+```
+
+### JSON
+
+```
+-o json
+```
