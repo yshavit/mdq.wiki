@@ -1,5 +1,7 @@
 # Downloading and using the binaries
 
+[![latest releases](https://img.shields.io/badge/releases-latest-blue)](https://github.com/yshavit/mdq/releases/latest)
+
 The [releases page] contains pre-built binaries for macOS, Linux, and Windows. These should work as standalones: just download, unzip, `chmod +x`, and run.
 
 ## macOS
