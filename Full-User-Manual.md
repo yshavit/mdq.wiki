@@ -290,7 +290,7 @@ up sequentially from there. Any non-numeric references (for example, `[a]`) will
 
 ## JSON
 
-If you specify `--json`, mdq will output its results as json. The schema is:
+If you specify `-- output json` (alias: `-o json`), mdq will output its results as json. The schema is:
 
 ```json
 {
@@ -356,8 +356,8 @@ If you specify `--json`, mdq will output its results as json. The schema is:
 > entry goes away:
 >
 > ```shell
-> $ cat example.md | mdq --json '# my section'         # has top-level links entry
-> $ cat example.md | mdq --json '# my section | []()'  # where did my links go??
+> $ cat example.md | mdq -o json '# my section'         # has top-level links entry
+> $ cat example.md | mdq -o json '# my section | []()'  # where did my links go??
 > ```
 >
 > See discussion #123.
@@ -367,7 +367,7 @@ the key. The following subsections will describe each one.
 
 ### Document
 
-This represents the full Markdown document; it's what you get if you run just `mdq --json` with no selectors.
+This represents the full Markdown document; it's what you get if you run just `mdq -o json` with no selectors.
 
 ```json
 {
