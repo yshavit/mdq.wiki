@@ -5,9 +5,11 @@
 ### Piping
 
 ```text
-# within some header | - look for lists with links | []()
-                    ^^^                           ^^^
+'# within some header | - look for lists with links | []()'
+                     ^^^                           ^^^
 ```
+
+Make sure to quote the selector string, so that your shell doesn't interpret the pipes and other special characters. I recommend using `'` unless you have apostrophes you need to match against.
 
 ### Selectors
 ```text
