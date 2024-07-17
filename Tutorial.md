@@ -17,7 +17,7 @@ You can also output as JSON, which is particularly useful for feeding into jq:
 
 ```shell
 # count uncompleted tasks
-$ incomplete_tasks="$(cat example.md | mdq --json '- [ ]' | jq '.items | length')"
+$ incomplete_tasks="$(cat example.md | mdq -o json '- [ ]' | jq '.items | length')"
 $ if [[ "$incomplete_tasks" -gt 0 ]]; then echo 'some tasks are incomplete!'; fi
 ```
 
@@ -139,4 +139,4 @@ The first of those would look for sections whose title contains just `quoted` (w
 
 ## JSON Output
 
-The `--json` flag will cause mdq to output the selected items as JSON, instead of Markdown. The gory details are [in the user manual](./Full-User-Manual#json), but if you just try it out, hopefully it's pretty intuitive.
+The `--output json` (alias: `-o json`) flag will cause mdq to output the selected items as JSON, instead of Markdown. The gory details are [in the user manual](./Full-User-Manual#json), but if you just try it out, hopefully it's pretty intuitive.
