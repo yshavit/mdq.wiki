@@ -2,10 +2,11 @@
 
 The [releases page] contains pre-built binaries for macOS, Linux, and Windows. These should work as standalones: just download, unzip, `chmod +x`, and run.
 
-> [!Important]
-> macOS guards against software downloaded from the internet, so its download comes in the form of a small installer. You can either `chmod +x` the installer, or invoke it as `bash mdq-installer.sh`. The installer will `chmod +x` the binary for you.
->
-> (If you're curious: the macOS installer contains the actual binary as a base64 string in a comment, and running the installer will simply read decode string that into a new file `mdq`.)
+## macOS
+
+macOS guards against software downloaded from the internet, so its download comes in the form of a small installer. You can either `chmod +x` the installer, or invoke it as `bash mdq-installer.sh`. The installer will `chmod +x` the binary for you.
+
+(If you're curious: the macOS installer contains the actual binary as a base64 string in a comment, and running the installer will simply read decode string that into a new file `mdq`.)
 
 # Security
 
