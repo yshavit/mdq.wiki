@@ -5,7 +5,7 @@
 ### Piping
 
 ```text
-'# within some header | - look for lists with links | []()'
+'# within some header | - look for lists | [with links]()'
                      ^^^                           ^^^
 ```
 
