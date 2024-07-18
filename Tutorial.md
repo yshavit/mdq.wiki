@@ -63,6 +63,12 @@ There are just a handful of selector types you need to know about:
   $ cat example.md | mdq '![foo](bar)' # ditto for images
   ```
 
+- Find block quotes:
+
+  ```bash
+  $ cat example.md | mdq '> foo'       # find block quotes with text containing "foo"
+  ```
+
 ## String matching
 
 In the above examples, we always looked for elements containing "foo" or "bar". You can match in other ways, too. Let's look at unordered lists as an example; but all the "foo"s and "bar"s above work the same way:
