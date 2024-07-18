@@ -1,4 +1,6 @@
 > [!Tip]
+> This page is a quick cheat-sheet for mdq's syntax. 
+> 
 > Check out the [tutorial](./Tutorial) or [full user manual](./Full-User-Manual) for more detail.
 
 ### Piping
