@@ -3,7 +3,7 @@
 > 
 > Check out the [tutorial](./Tutorial) or [full user manual](./Full-User-Manual) for more detail.
 
-### Piping
+## Piping
 
 ```text
 '# within some header | - look for lists | [with links]()'
@@ -12,7 +12,7 @@
 
 Make sure to quote the selector string, so that your shell doesn't interpret the pipes and other special characters. I recommend using `'` unless you have apostrophes you need to match against.
 
-### Selectors
+## Selectors
 ```text
 # section title
 ```
@@ -37,7 +37,7 @@ Make sure to quote the selector string, so that your shell doesn't interpret the
 > block quotes
 ```
 
-### String matching
+## String matching
 
 An empty string matcher matches all elements; you can also use `*` to make that explicit
 
@@ -63,7 +63,7 @@ or to the end... ☛$
 /^ *\(also match substring, unless anchored\)$/
 ```
 
-### JSON
+## JSON
 
 ```
 -o json
