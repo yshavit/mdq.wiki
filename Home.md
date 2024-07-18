@@ -44,6 +44,7 @@ An empty string matcher matches all elements; you can also use `*` to make that 
 ```text
 unquoted text when unambiguous (must start with a letter)
 matches any substring; prefix and trailing whitespace is trimmed
+cAsE iNsEnSiTiVe
 ```
 
 ```text
@@ -56,6 +57,7 @@ or to the end... ☛$
 "quoted text with \" escapes, including \u{2603} unicode"
 ^"☚ also supports anchors ☛"$
 'matches any substring; prefix and trailing whitespace is NOT trimmed'
+"Case Sensitive"
 ```
 
 ```text
