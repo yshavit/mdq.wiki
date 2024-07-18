@@ -1,6 +1,5 @@
-## Cheat sheat
-
-(Check out the [tutorial](./Tutorial) or [full user manual](./Full-User-Manual) for more detail)
+> [!Tip]
+> Check out the [tutorial](./Tutorial) or [full user manual](./Full-User-Manual) for more detail.
 
 ### Piping
 
