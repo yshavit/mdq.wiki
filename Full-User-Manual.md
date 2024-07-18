@@ -127,6 +127,13 @@ Examples:
 - `[hello]()`: matches all links whose display text contains "hello"
 - `![](^https://example.com/)`: matches all images whose URL starts with `https://example.com/`
 
+## Block quotes
+```
+> matcher
+```
+
+- The space between the `>` and the matcher is required, unless the matcher is empty.
+
 # String matchers
 
 You can specify string matchers in several ways.
