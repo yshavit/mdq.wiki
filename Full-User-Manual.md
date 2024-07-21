@@ -58,8 +58,8 @@ The selector string is always UTF-8.
 
 Examples:
 
-- `#`: matches any section
-- `# foo` matches any section whose title contains "foo"
+- `#` : matches any section
+- `# foo` : matches any section whose title contains "foo"
 
 ## Lists and tasks
 
@@ -84,9 +84,9 @@ For tasks (in either ordered or unordered form), there are three variants:
 
 Examples:
 
-- `-`: matches any unordered list item
-- `1.`: matches any ordered list item
-- `- [?] todo`: matches any unordered task, regardless of whether it's completed or not, that contains the text "todo"
+- `-` : matches any unordered list item
+- `1.` : matches any ordered list item
+- `- [?] todo` : matches any unordered task, regardless of whether it's completed or not, that contains the text "todo"
 
 ## Links and images
 
@@ -123,9 +123,9 @@ id (for example, `[1]` above).
 
 Examples:
 
-- `[]()`: matches all links
-- `[hello]()`: matches all links whose display text contains "hello"
-- `![](^https://example.com/)`: matches all images whose URL starts with `https://example.com/`
+- `[]()` : matches all links
+- `[hello]()` : matches all links whose display text contains "hello"
+- `![](^https://example.com/)` : matches all images whose URL starts with `https://example.com/`
 
 ## Block quotes
 ```
@@ -133,6 +133,40 @@ Examples:
 ```
 
 - The space between the `>` and the matcher is required, unless the matcher is empty.
+
+Examples:
+
+- `>` : matches all block quotes
+- `> hello` : matches all block quotes containing "hello"
+
+## Code blocks
+
+~~~
+```language-matcher content-matcher
+~~~
+
+- Both matchers are optional (that is, the empty matcher is allowed for both)
+- There must not be any space between the backticks and the language matcher, if it is provided.
+- There must be a space between the backticks (and optional language matcher) and the content-matcher, if it is provided.
+
+Examples:
+
+- ```` ``` ```` : matches all code blocks
+- ```` ```rust ```` : matches all code blocks for Rust:
+  ~~~
+  ```rust
+  let foo = "";
+- ```` ``` "let foo" ```` : matches all code blocks containing `let foo`, regardless of language:
+  ~~~
+  ```swift
+  let foo = "";
+  ~~~
+- ```` ```rust "let foo" ```` : matches all code blocks for Rust containing `let foo`:
+  ~~~
+  ```rust
+  let foo = "";
+  ~~~
+- ```` ```/rust|java/ ```` : matches all code blocks for either Rust or Java. (There's nothing special about this form: this example is just to remind you that the language matcher is just a normal matcher, and as such supports regexes.)
 
 # String matchers
 
