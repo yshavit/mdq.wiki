@@ -69,6 +69,20 @@ or to the end... ☛$
 /^ *\(also match substring, unless anchored\)$/
 ```
 
+### String escapes
+
+Mostly the usual, but two of note:
+
+```text
+\u{2603}
+\`
+```
+
+* unicode code points are `\u{...}`, with 1 - 6 hex digits
+* you can get a single quote (`'`) by escaping a _backtick_. Note that this nonstandard: an escaped _backtick_ translates to a straight single-quote. See [the full manual][backticks] for the rationale.
+
+[backticks]: https://github.com/yshavit/mdq/wiki/Full-User-Manual#quoted-strings
+
 ## JSON
 
 ```
