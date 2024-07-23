@@ -229,17 +229,32 @@ A quoted string:
 - matches any substring, unless you provide an anchor
 
 Quoted strings support the following escape sequences:
-
 | sequence         | produces                                                                                 |
 |------------------|------------------------------------------------------------------------------------------|
 | `\'`, `\"`       | `'` or `"`, respectively                                                                 |
+| `` \` ``         | `'`                                                                                      |
 | `\\`             | `\​`                                                                                     |
 | `\n`, `\r`, `\t` | newline, carriage return, tab (respectively)                                             |
 | `\u{...}`        | a single unicode code point; `...` is a hex number between 1 and 6 digits (respectively) |
 
+
 - A double-quoted string may include single-quotes unescaped, and a single-quoted string may include double-quotes
   unescaped.
 - `\'` and `\"` always work in both quoted string variants
+- `` \` `` : An escaped backtick always translates to a single-quote (_not_ a backtick!)
+  
+> [!tip]
+> The escaped backtick ➡ `'` is to make it easier to use mdq with shells like bash or zsh.
+> 
+> Within those shells, a double-quoted string can have single-quotes, but
+> also means you'll need to escape lots of other characters (and
+> double-escape escape sequences!). Single-quoted shell strings are much
+> easier to work with, but don't let you enter single-quotes. The escaped
+> backtick provides an escape hatch for this:
+> 
+> ```text
+> mdq '# don\`t speak'
+> ```
 
 Examples:
 
