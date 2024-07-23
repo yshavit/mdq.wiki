@@ -74,8 +74,8 @@ or to the end... ☛$
 Mostly the usual, but two of note:
 
 ```text
-\u{2603}
-\`
+\u{2603} ⮕ ☃
+\`       ⮕ '
 ```
 
 * unicode code points are `\u{...}`, with 1 - 6 hex digits
