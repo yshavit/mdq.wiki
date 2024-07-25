@@ -9,20 +9,24 @@ they select.
 
 The selector types are as follows (more details on each immediately below):
 
-| Syntax                      | Selects              | String matcher matches...                                                          |
-|-----------------------------|----------------------|------------------------------------------------------------------------------------|
-| `# matcher`                 | section              | section's header title.                                                        |
-| `- matcher`                 | unordered list items | text in the list item                                                              |
-| `- [?] matcher` (see below) | unordered task items | "                                                                                  |
-| `1. matcher`                | ordered list items   | "                                                                                  |
-| `- [?] matcher` (see below) | ordered task items   | "                                                                                  |
-| `[matcher](matcher)`        | links                | two matchers:<br/>• first matches the link text,<br/>• second matches the URL      |
-| `![matcher](matcher)`       | images               | two matchers:<br/>• first matches the image alt text,<br/>• second matches the URL |
+| Syntax                       | Selects              | String matcher matches...                                                            |
+|------------------------------|----------------------|--------------------------------------------------------------------------------------|
+| `# matcher`                  | section              | section's header title.                                                              |
+| `- matcher`                  | unordered list items | text in the list item                                                                |
+| `- [?] matcher` (see below)  | unordered task items | "                                                                                    |
+| `1. matcher`                 | ordered list items   | "                                                                                    |
+| `- [?] matcher` (see below)  | ordered task items   | "                                                                                    |
+| `[matcher](matcher)`         | links                | two matchers:<br/>• first matches the link text,<br/>• second matches the URL        |
+| `![matcher](matcher)`        | images               | two matchers:<br/>• first matches the image alt text,<br/>• second matches the URL   |
+| `> matcher`                  | block quotes         | block quote contents                                                                 |
+| ```` ```matcher matcher ```` | code blocks          | two matchers:<br/>• first matches the language,<br/>• second matches the code itself |
+| `</> matcher`                | html tags            | html tag contents, including opening and closing angle brackets (`<` and `>`)        |
+| `P: matcher`                 | paragraph            | paragraph text                                                                       |
 
 String matchers can be:
 
-- bareword strings
-- quoted strings
+- bareword strings (case insensitive)
+- quoted strings (case sensitive)
 - regular expressions
 - empty (` `), which means "any"
 - `*`, which also means "any" (if you prefer to write that out explicitly)
@@ -191,6 +195,18 @@ Examples:
 Examples:
 
 - `</> "<span>"` : matches HTML tags containing `<span>`
+
+## Paragraph
+
+```
+P: matcher
+```
+
+- The space between the `P:` and the matcher is required, unless the matcher is empty.
+
+Examples:
+
+- `P: hello, world` : matches paragraphs containing "hello, world"
 
 # String matchers
 
