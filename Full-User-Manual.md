@@ -20,7 +20,7 @@ The selector types are as follows (more details on each immediately below):
 | `![matcher](matcher)`        | images               | two matchers:<br/>• first matches the image alt text,<br/>• second matches the URL   |
 | `> matcher`                  | block quotes         | block quote contents                                                                 |
 | ```` ```matcher matcher ```` | code blocks          | two matchers:<br/>• first matches the language,<br/>• second matches the code itself |
-| `</> matcher`                | html tags            | html tag contents, including opening and closing angle brackets (`<` and `>`)        |
+| `</> matcher`                | html tags            | html tag contents,<br/>including opening and closing angle brackets (`<` and `>`)    |
 | `P: matcher`                 | paragraph            | paragraph text                                                                       |
 
 String matchers can be:
