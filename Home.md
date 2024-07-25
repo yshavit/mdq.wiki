@@ -41,6 +41,10 @@ Make sure to quote the selector string, so that your shell doesn't interpret the
 ```language code-block
 ~~~
 
+```text
+</> html
+```
+
 ## String matching
 
 An empty string matcher matches all elements; you can also use `*` to make that explicit
