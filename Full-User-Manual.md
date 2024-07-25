@@ -168,6 +168,30 @@ Examples:
   ~~~
 - ```` ```/rust|java/ ```` : matches all code blocks for either Rust or Java. (There's nothing special about this form: this example is just to remind you that the language matcher is just a normal matcher, and as such supports regexes.)
 
+## HTML
+
+```
+</> matcher
+```
+
+- The space between the `</>` and the matcher is required, unless the matcher is empty.
+- The matched substring includes the angle brackets. For example, this markdown:
+  ```md
+  Some <span>inline text
+  ```
+  ... results in an HTML element `"<span>"`, not `"span"`
+- Note that the way Markdown handles HTML, only the tags get rendered as HTML elements &mdash; not the text between them. So, the markdown `<span>hello world</span>` produces two HTML elements, `"<span>"` and `"</span>"`.
+- Remember that unquoted matchers must start with a letter. If you want to match against a tag including its opening angle bracket, you must quote it (or use a regex).
+- This selector finds both [HTML blocks] and [HTML inlines]. It does not differentiate between them, or allow you to select only one kind or the other.
+
+[HTML blocks]: https://github.github.com/gfm/#html-blocks
+
+[HTML inlines]: https://github.github.com/gfm/#raw-html
+
+Examples:
+
+- `</> "<span>"` : matches HTML tags containing `<span>`
+
 # String matchers
 
 You can specify string matchers in several ways.
