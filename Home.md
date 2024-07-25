@@ -38,6 +38,7 @@ Make sure to quote the selector string, so that your shell doesn't interpret the
 ```
 
 ~~~text
+``` code-block
 ```language code-block
 ~~~
 
