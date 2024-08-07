@@ -22,6 +22,7 @@ The selector types are as follows (more details on each immediately below):
 | ```` ```matcher matcher ```` | code blocks          | two matchers:<br/>• first matches the language,<br/>• second matches the code itself |
 | `</> matcher`                | html tags            | html tag contents,<br/>including opening and closing angle brackets (`<` and `>`)    |
 | `P: matcher`                 | paragraph            | paragraph text                                                                       |
+| `:-: matcher :-: matcher`    | tables               | two matchers:<br/>• first matches the columns by header,<br/>• second matches rows   |
 
 String matchers can be:
 
@@ -207,6 +208,85 @@ P: matcher
 Examples:
 
 - `P: hello, world` : matches paragraphs containing "hello, world"
+
+## Table
+
+```
+:-: columns :-: rows
+```
+
+- The space between each `:-:` and its matcher is required, unless the matcher is empty for the _rows_ matcher.
+- The _columns_ matcher must not be empty; if you want to match all columns, use `*`.
+- The _columns_ matcher specifies which columns in the table will be output, as matched by the header row (and only the header row)
+- The _rows_ matcher specifies which non-header rows in the table will be outputted (the header row is always outputted)
+
+This matcher is different from the others in that it doesn't just select the element (that is, the table), but also modifies it. In particular, this selector lets you specify columns and rows from within the table.
+
+> [!Tip]
+> If this syntax is confusing, think about the following progression:
+> 
+> 1. Start with a table with one column, one header row, and one data row with center-alignment:
+>    ```markdown
+>    | my header |
+>    |:---------:|  // 🡐 :-: is center-alignment
+>    | data row  |
+>    ```
+> 2. Flatten it to one line:
+>    ```markdown
+>    | my header | |:---------:| | data row  |
+>    ```
+> 3. Remove the `|`s, since they'd conflict with mdq's selector separators:
+>    ```markdown
+>    my header :---------: data row
+>    ```
+> 4. Shorten the `-`s:
+>    ```markdown
+>    my header :-: data row
+>    ```
+> 5. Copy the `:-:` to the front, as the token to specify the selector type:
+>    ```markdown
+>    :-: my header :-: data row
+>    ```
+>
+> Note that this just illustrates why I picked the syntax; it's not what's going on in the selector. In particular, the `:-:` syntax does
+> not suggest that this only matches center-aligned columns, or that it's possible to match based on alignment at all. It's just a token that
+> looks table-y. `|-|` would look even more table-y, but the `|` token is already used for separating selectors, and I didn't want to confuse
+> the syntax with binding precedence and all that jazz.
+
+If the table is "jagged" (that is, if any rows have different lengths), then it will be assumed to be as wide as its widest row; all other rows (including headers) will be padded by empty cells on the right.
+
+> [!note]
+> This is a departure from the official Markdown spec, which says that the table width is set by the header rows, and that shorter rows are padded by empty cells but longer rows are simply truncated. This is intentional, so that you can get at the data in your slightly-out-of-spec markdown.
+
+Examples:
+
+Given a table:
+
+```markdown
+| Name | Description |
+|------|-------------|
+| Foo  | the fuzz    |
+| Bar  | the buzz    |
+| Foot | the unit    |
+```
+
+- `:-: * :-:` : returns the full table
+  - `:-: :-:` : **invalid**; the headers matcher is required
+- `:-: name :-:` : returns just the `Name` column, with all four rows (the rows matcher is empty, which implies `*`)
+  ```markdown
+  | Name |
+  |------|
+  | Foo  |
+  | Bar  |
+  | Foot |
+  ```
+- `:-: * :-: buzz` : returns both columns, but only the header row and the row containing "buzz":
+  ```markdown
+  | Name | Description |
+  |------|-------------|
+  | Bar  | the buzz    |
+  ```
+  (Note that the headers matcher only matches the headers row, but the rows matcher matches any column within the data rows.)
 
 # String matchers
 
