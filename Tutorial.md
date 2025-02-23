@@ -71,7 +71,7 @@ There are just a handful of selector types you need to know about. The most comm
 
 You can find the full list at this project's [readme] or [full documentation].
 
-[readme]: ../README.md
+[readme]: ../blob/main/README.md
 [full documentation]: ./Full-User-Manual
 
 ## String matching
