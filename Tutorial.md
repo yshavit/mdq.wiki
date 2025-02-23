@@ -36,7 +36,7 @@ None of those are hard, so let's jump into it!  The following few items will pro
 
 ## Individual selectors
 
-There are just a handful of selector types you need to know about:
+There are just a handful of selector types you need to know about. The most common are:
 
 - Find sections:
 
@@ -68,6 +68,11 @@ There are just a handful of selector types you need to know about:
   ```bash
   $ cat example.md | mdq '> foo'       # find block quotes with text containing "foo"
   ```
+
+You can find the full list at this project's [readme] or [full documentation].
+
+[readme]: ../README.md
+[full documentation]: ./Full-User-Manual
 
 ## String matching
 
