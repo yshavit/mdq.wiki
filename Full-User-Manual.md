@@ -390,8 +390,7 @@ Examples:
 
 Regexes are always delimited by `/` (see discussion #56).
 
-mdq uses the `regex` crate, so that's the syntax we support. In particular, it does not support negative lookaheads.
-See: https://docs.rs/regex/1.10/regex/index.html#syntax, and issue #121 for negative lookaheads.
+mdq uses the [`regex`] crate, with the [`fancy-regex`] extensions.
 
 Regexes search for a match anywhere at the string, not just at the beginning. If you need to match just at the
 beginning, use a `^` anchor within the pattern.
@@ -403,7 +402,24 @@ Examples:
 - `/world$/`: "world", at the end of a string
 - `/(?i)HELLO/`: "hello", case-insensitive (see [relevant section of the regex docs][regex-grouping])
 
+[`regex`]: https://docs.rs/regex/1.11.1/regex/index.html#syntax
+[`fancy-regex`]: https://docs.rs/fancy-regex/latest/fancy_regex/#syntax
 [regex-grouping]: https://docs.rs/regex/1.10/regex/index.html#grouping-and-flags
+
+### Regex replacements
+
+You can also use regex-replace in most contexts. The syntax is:
+
+```
+!s/pattern/replacement/
+```
+
+(Note the `!s` prefix.) This has some limitations and gotchas:
+
+- It only works on single-line matches
+- The match ignores all inline Markdown formatting: `_hello, **world**_` matches against the text `hello, world`
+- If a replacement spans multiple inline formatting elements, the one that starts the span will be used for the whole replacement. For example, given `_hello, **world**_`, a replacement of `!s/, w/, W/` will result in _hello, w**orld**_. The emphasis (`_`) formatting from the `, ` extends into the full replacement.
+- Replacements can't extend into or out of links or images, and they can't across the display/alt text and the URL of links or images.
 
 ## Anchors
 
