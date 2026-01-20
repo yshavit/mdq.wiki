@@ -96,8 +96,8 @@ Mostly the usual, but two of note:
 
 [backticks]: https://github.com/yshavit/mdq/wiki/Full-User-Manual#quoted-strings
 
-## JSON
+## Output
 
-```
--o json
-```
+- `-o md` (default)
+- `-o json`
+- `-o text`
