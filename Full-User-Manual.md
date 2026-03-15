@@ -798,3 +798,5 @@ example would look like:
 ## Plain
 
 If you specify `--output plain` (alias: `-o plain`), mdq will output its results as plaintext, without even the Markdown formatting. This retains the spacing between paragraphs, but all other formatting (inline formatting like bold; list bullets; etc) is removed. Linked are rendered as just their display text, and footnotes are removed entirely.
+
+This flag is useful for extracting raw code to pipe to another tool.
