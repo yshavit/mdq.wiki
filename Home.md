@@ -101,3 +101,4 @@ Mostly the usual, but two of note:
 - `-o md` (default)
 - `-o json`
 - `-o text`
+- `-o plain`
