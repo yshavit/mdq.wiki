@@ -15,6 +15,10 @@ Make sure to quote the selector string, so that your shell doesn't interpret the
 ## Selectors
 ```text
 # section title
+#{2} "exactly h2 sections"
+#{2,} "h2 - h6 sections"
+#{,2} "h1 - h2 sections"
+#{2,4} "h2 - h4 sections"
 ```
 
 ```text
