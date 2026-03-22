@@ -61,6 +61,15 @@ The selector string is always UTF-8.
 - Does not differentiate between section levels: the markdown `# fizz buzz` and `## all the buzz` would _both_ match
   against `mdq '# buzz'` (discussion #120).
 
+By default, `#` matches any heading. You can narrow this to specific ranges, such as:
+
+```
+#{2} "matches exactly h2 sections"
+#{2,} "matches h2 - h6 sections"
+#{,2} "matches h1 - h2 sections"
+#{2,4} "matches h2 - h4 sections"
+```
+
 Examples:
 
 - `#` : matches any section
